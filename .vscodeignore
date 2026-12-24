@@ -1,0 +1,8 @@
+src/**
+test/**
+scripts/**
+node_modules/**
+**/*.map
+tsconfig.json
+*.vsix
+claude-skill/**

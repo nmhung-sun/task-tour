@@ -1,0 +1,73 @@
+{
+  "name": "change-tour",
+  "displayName": "Change Tour",
+  "description": "Walks you through a task's code changes in the real files: a tour panel beside the editor, colour-marked lines, and a quiz.",
+  "version": "0.4.0",
+  "publisher": "nmhung",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished", "onUri"],
+  "contributes": {
+    "configuration": {
+      "title": "Change Tour",
+      "properties": {
+        "changeTour.toursDir": {
+          "type": "string",
+          "default": ".specs/tours",
+          "description": "Workspace-relative folder holding <slug>/tour.json files."
+        }
+      }
+    },
+    "commands": [
+      { "command": "changeTour.start", "title": "Start Tour…", "category": "Change Tour", "icon": "$(play)" },
+      { "command": "changeTour.startQuiz", "title": "Quiz Only…", "category": "Change Tour", "icon": "$(mortar-board)" },
+      { "command": "changeTour.next", "title": "Next", "category": "Change Tour" },
+      { "command": "changeTour.prev", "title": "Back", "category": "Change Tour" },
+      { "command": "changeTour.why", "title": "Why Not Another Way?", "category": "Change Tour" },
+      { "command": "changeTour.quiz", "title": "Skip to Quiz", "category": "Change Tour" },
+      { "command": "changeTour.end", "title": "End Tour", "category": "Change Tour" },
+      { "command": "changeTour.focus", "title": "Show Tour Panel", "category": "Change Tour" },
+      { "command": "changeTour.refresh", "title": "Refresh", "category": "Change Tour", "icon": "$(refresh)" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "changeTour.next", "when": "changeTour.active" },
+        { "command": "changeTour.prev", "when": "changeTour.active" },
+        { "command": "changeTour.why", "when": "changeTour.active" },
+        { "command": "changeTour.quiz", "when": "changeTour.active" },
+        { "command": "changeTour.end", "when": "changeTour.active" },
+        { "command": "changeTour.focus", "when": "changeTour.active" },
+        { "command": "changeTour.refresh", "when": "false" }
+      ],
+      "view/title": [
+        { "command": "changeTour.refresh", "when": "view == changeTour.tours", "group": "navigation" }
+      ],
+      "view/item/context": [
+        { "command": "changeTour.start", "when": "view == changeTour.tours && viewItem == tour", "group": "inline" },
+        { "command": "changeTour.startQuiz", "when": "view == changeTour.tours && viewItem == tour", "group": "inline" }
+      ]
+    },
+    "keybindings": [
+      { "command": "changeTour.next", "key": "ctrl+alt+.", "when": "changeTour.active" },
+      { "command": "changeTour.prev", "key": "ctrl+alt+,", "when": "changeTour.active" }
+    ],
+    "views": {
+      "explorer": [{ "id": "changeTour.tours", "name": "Change Tours" }]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test test/*.test.mjs",
+    "package": "vsce package --allow-missing-repository --skip-license -o change-tour.vsix",
+    "install-ext": "npm run build && npm run package && code --install-extension change-tour.vsix --force"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "5.9.3"
+  }
+}
