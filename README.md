@@ -1,4 +1,4 @@
-# Change Tour
+# Task Tour
 
 When Claude finishes a coding task, it hands you a short guided tour of what it changed instead of a long summary nobody reads. The tour opens the real files, points at each change, explains what changed and why, then checks your understanding with a few multiple-choice questions.
 
@@ -37,7 +37,7 @@ Colours mean the kind of change, never the position:
 ```bash
 # Extension
 npm install
-npm run install-ext        # build, package, install change-tour.vsix; then run "Developer: Reload Window"
+npm run install-ext        # build, package, install task-tour.vsix; then run "Developer: Reload Window"
 
 # Skill: make Claude Code load it from this repo
 ln -s "$PWD/claude-skill/tour" ~/.claude/skills/tour
@@ -46,8 +46,8 @@ ln -s "$PWD/claude-skill/tour" ~/.claude/skills/tour
 ## Use
 
 - **Claude Code:** type `/tour` for the current branch, `/tour SE-317` for a ticket, or `/tour SE-317 --quiz` for the quiz only. At the end of a task Claude writes the tour and opens it for you.
-- **VS Code:** use Explorer › **Change Tours**, or **Change Tour: Start Tour…** in the Command Palette.
-- **From anywhere:** `open "vscode://nmhung.change-tour/start?slug=SE-317"` (add `&mode=quiz` for the quiz only).
+- **VS Code:** use Explorer › **Task Tours**, or **Task Tour: Start Tour…** in the Command Palette.
+- **From anywhere:** `open "vscode://nmhung.task-tour/start?slug=SE-317"` (add `&mode=quiz` for the quiz only).
 
 ## Where data lives
 
@@ -58,13 +58,13 @@ All tour data lives in the workspace you tour, never in this repo:
 <workspace>/.specs/tours/scores.md          # one line per finished quiz
 ```
 
-The folder is set by `changeTour.toursDir` (default `.specs/tours`). The format is in `claude-skill/tour/references/schema.md`, and the question-writing rules are in `references/questions.md`.
+The folder is set by `taskTour.toursDir` (default `.specs/tours`). The format is in `claude-skill/tour/references/schema.md`, and the question-writing rules are in `references/questions.md`.
 
 ## Develop
 
 ```bash
 npm test                                                # compile + node --test (pure modules and the panel renderer)
-CHANGE_TOUR_SAMPLE=<repoRoot>:<slug> npm test           # also loads a real tour and checks every anchor still resolves
+TASK_TOUR_SAMPLE=<repoRoot>:<slug> npm test           # also loads a real tour and checks every anchor still resolves
 node scripts/preview.mjs <repoRoot> <slug> <outDir>     # static HTML previews of walk / quiz / score, light and dark
 node scripts/to-codetour.mjs <repoRoot> <slug>          # export to Microsoft CodeTour (.tours/<slug>.tour)
 ```

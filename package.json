@@ -1,6 +1,6 @@
 {
-  "name": "change-tour",
-  "displayName": "Change Tour",
+  "name": "task-tour",
+  "displayName": "Task Tour",
   "description": "Walks you through a task's code changes in the real files: a tour panel beside the editor, colour-marked lines, and a quiz.",
   "version": "0.4.0",
   "publisher": "nmhung",
@@ -12,9 +12,9 @@
   "activationEvents": ["onStartupFinished", "onUri"],
   "contributes": {
     "configuration": {
-      "title": "Change Tour",
+      "title": "Task Tour",
       "properties": {
-        "changeTour.toursDir": {
+        "taskTour.toursDir": {
           "type": "string",
           "default": ".specs/tours",
           "description": "Workspace-relative folder holding <slug>/tour.json files."
@@ -22,47 +22,47 @@
       }
     },
     "commands": [
-      { "command": "changeTour.start", "title": "Start Tour…", "category": "Change Tour", "icon": "$(play)" },
-      { "command": "changeTour.startQuiz", "title": "Quiz Only…", "category": "Change Tour", "icon": "$(mortar-board)" },
-      { "command": "changeTour.next", "title": "Next", "category": "Change Tour" },
-      { "command": "changeTour.prev", "title": "Back", "category": "Change Tour" },
-      { "command": "changeTour.why", "title": "Why Not Another Way?", "category": "Change Tour" },
-      { "command": "changeTour.quiz", "title": "Skip to Quiz", "category": "Change Tour" },
-      { "command": "changeTour.end", "title": "End Tour", "category": "Change Tour" },
-      { "command": "changeTour.focus", "title": "Show Tour Panel", "category": "Change Tour" },
-      { "command": "changeTour.refresh", "title": "Refresh", "category": "Change Tour", "icon": "$(refresh)" }
+      { "command": "taskTour.start", "title": "Start Tour…", "category": "Task Tour", "icon": "$(play)" },
+      { "command": "taskTour.startQuiz", "title": "Quiz Only…", "category": "Task Tour", "icon": "$(mortar-board)" },
+      { "command": "taskTour.next", "title": "Next", "category": "Task Tour" },
+      { "command": "taskTour.prev", "title": "Back", "category": "Task Tour" },
+      { "command": "taskTour.why", "title": "Why Not Another Way?", "category": "Task Tour" },
+      { "command": "taskTour.quiz", "title": "Skip to Quiz", "category": "Task Tour" },
+      { "command": "taskTour.end", "title": "End Tour", "category": "Task Tour" },
+      { "command": "taskTour.focus", "title": "Show Tour Panel", "category": "Task Tour" },
+      { "command": "taskTour.refresh", "title": "Refresh", "category": "Task Tour", "icon": "$(refresh)" }
     ],
     "menus": {
       "commandPalette": [
-        { "command": "changeTour.next", "when": "changeTour.active" },
-        { "command": "changeTour.prev", "when": "changeTour.active" },
-        { "command": "changeTour.why", "when": "changeTour.active" },
-        { "command": "changeTour.quiz", "when": "changeTour.active" },
-        { "command": "changeTour.end", "when": "changeTour.active" },
-        { "command": "changeTour.focus", "when": "changeTour.active" },
-        { "command": "changeTour.refresh", "when": "false" }
+        { "command": "taskTour.next", "when": "taskTour.active" },
+        { "command": "taskTour.prev", "when": "taskTour.active" },
+        { "command": "taskTour.why", "when": "taskTour.active" },
+        { "command": "taskTour.quiz", "when": "taskTour.active" },
+        { "command": "taskTour.end", "when": "taskTour.active" },
+        { "command": "taskTour.focus", "when": "taskTour.active" },
+        { "command": "taskTour.refresh", "when": "false" }
       ],
       "view/title": [
-        { "command": "changeTour.refresh", "when": "view == changeTour.tours", "group": "navigation" }
+        { "command": "taskTour.refresh", "when": "view == taskTour.tours", "group": "navigation" }
       ],
       "view/item/context": [
-        { "command": "changeTour.start", "when": "view == changeTour.tours && viewItem == tour", "group": "inline" },
-        { "command": "changeTour.startQuiz", "when": "view == changeTour.tours && viewItem == tour", "group": "inline" }
+        { "command": "taskTour.start", "when": "view == taskTour.tours && viewItem == tour", "group": "inline" },
+        { "command": "taskTour.startQuiz", "when": "view == taskTour.tours && viewItem == tour", "group": "inline" }
       ]
     },
     "keybindings": [
-      { "command": "changeTour.next", "key": "ctrl+alt+.", "when": "changeTour.active" },
-      { "command": "changeTour.prev", "key": "ctrl+alt+,", "when": "changeTour.active" }
+      { "command": "taskTour.next", "key": "ctrl+alt+.", "when": "taskTour.active" },
+      { "command": "taskTour.prev", "key": "ctrl+alt+,", "when": "taskTour.active" }
     ],
     "views": {
-      "explorer": [{ "id": "changeTour.tours", "name": "Change Tours" }]
+      "explorer": [{ "id": "taskTour.tours", "name": "Task Tours" }]
     }
   },
   "scripts": {
     "build": "tsc -p .",
     "test": "tsc -p . && node --test test/*.test.mjs",
-    "package": "vsce package --allow-missing-repository --skip-license -o change-tour.vsix",
-    "install-ext": "npm run build && npm run package && code --install-extension change-tour.vsix --force"
+    "package": "vsce package --allow-missing-repository --skip-license -o task-tour.vsix",
+    "install-ext": "npm run build && npm run package && code --install-extension task-tour.vsix --force"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

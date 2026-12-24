@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Stopgap renderer: converts a Change Tour tour.json into a CodeTour (.tour) file.
+// Stopgap renderer: converts a Task Tour tour.json into a CodeTour (.tour) file.
 // Usage: node to-codetour.mjs <workspaceRoot> <slug>
 //   reads  <workspaceRoot>/.specs/tours/<slug>/tour.json
 //   writes <workspaceRoot>/.tours/<slug>.tour

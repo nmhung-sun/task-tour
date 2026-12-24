@@ -8,7 +8,7 @@ import { appendScore, today } from "./quiz";
 import { TourSession } from "./session";
 import { KINDS, Notes, asTheme, buildView, stopColor, stopKind } from "./viewModel";
 
-const THEME_KEY = "changeTour.theme";
+const THEME_KEY = "taskTour.theme";
 
 interface Active {
   session: TourSession;
@@ -32,26 +32,26 @@ export function activate(context: vscode.ExtensionContext): void {
   extUri = context.extensionUri;
   settings = context.globalState;
   status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
-  status.command = "changeTour.focus";
+  status.command = "taskTour.focus";
   tree = new ToursTree();
 
   const reg = (id: string, fn: (...args: any[]) => unknown) =>
     context.subscriptions.push(vscode.commands.registerCommand(id, (...args) => guard(() => fn(...args))));
 
-  reg("changeTour.start", (arg?: string | TourEntry) => start(arg, "full"));
-  reg("changeTour.startQuiz", (arg?: string | TourEntry) => start(arg, "quiz"));
-  reg("changeTour.next", () => dispatch("next", []));
-  reg("changeTour.prev", () => dispatch("prev", []));
-  reg("changeTour.why", () => dispatch("why", []));
-  reg("changeTour.quiz", () => dispatch("quiz", []));
-  reg("changeTour.end", end);
-  reg("changeTour.focus", () => panel?.reveal(undefined, false));
-  reg("changeTour.refresh", () => tree.refresh());
+  reg("taskTour.start", (arg?: string | TourEntry) => start(arg, "full"));
+  reg("taskTour.startQuiz", (arg?: string | TourEntry) => start(arg, "quiz"));
+  reg("taskTour.next", () => dispatch("next", []));
+  reg("taskTour.prev", () => dispatch("prev", []));
+  reg("taskTour.why", () => dispatch("why", []));
+  reg("taskTour.quiz", () => dispatch("quiz", []));
+  reg("taskTour.end", end);
+  reg("taskTour.focus", () => panel?.reveal(undefined, false));
+  reg("taskTour.refresh", () => tree.refresh());
 
   context.subscriptions.push(
     status,
     { dispose: () => [...rangeTypes.values(), ...headTypes.values()].forEach((t) => t.dispose()) },
-    vscode.window.registerTreeDataProvider("changeTour.tours", tree),
+    vscode.window.registerTreeDataProvider("taskTour.tours", tree),
     vscode.window.registerUriHandler({
       handleUri(uri: vscode.Uri) {
         const params = new URLSearchParams(uri.query);
@@ -91,14 +91,14 @@ async function start(arg: string | TourEntry | undefined, mode: "full" | "quiz")
 
   const found = findTour(slug);
   if (!found) {
-    vscode.window.showErrorMessage(`Change Tour: no ${toursDirSetting()}/${slug}/tour.json in this workspace.`);
+    vscode.window.showErrorMessage(`Task Tour: no ${toursDirSetting()}/${slug}/tour.json in this workspace.`);
     return;
   }
   const tour = loadTour(found.file);
   clearEditor();
   active = { session: new TourSession(tour, mode), root: found.root, toursDir: found.toursDir, file: found.file, notes: { staleNote: await staleNote(found.root, tour), theme: asTheme(settings.get(THEME_KEY)) } };
   ensurePanel();
-  await vscode.commands.executeCommand("setContext", "changeTour.active", true);
+  await vscode.commands.executeCommand("setContext", "taskTour.active", true);
   await render();
 }
 
@@ -106,7 +106,7 @@ function end(): void {
   clearEditor();
   active = undefined;
   status.hide();
-  void vscode.commands.executeCommand("setContext", "changeTour.active", false);
+  void vscode.commands.executeCommand("setContext", "taskTour.active", false);
   const p = panel;
   panel = undefined;
   p?.dispose();
@@ -120,7 +120,7 @@ function ensurePanel(): void {
     return;
   }
   const media = vscode.Uri.joinPath(extUri, "media");
-  panel = vscode.window.createWebviewPanel("changeTour", "Change Tour", { viewColumn: vscode.ViewColumn.Beside, preserveFocus: false }, {
+  panel = vscode.window.createWebviewPanel("taskTour", "Task Tour", { viewColumn: vscode.ViewColumn.Beside, preserveFocus: false }, {
     enableScripts: true,
     retainContextWhenHidden: true,
     localResourceRoots: [media],
@@ -222,7 +222,7 @@ function post(): void {
       : s.phase === "quiz"
         ? `$(mortar-board) ${s.tour.slug} · Q ${s.q + 1}/${s.tour.questions.length}`
         : `$(pass) ${s.tour.slug} · ${s.quiz.score}/${s.tour.questions.length}`;
-  status.tooltip = "Change Tour: show the tour panel";
+  status.tooltip = "Task Tour: show the tour panel";
   status.show();
 }
 
@@ -336,12 +336,12 @@ async function guard(fn: () => unknown): Promise<void> {
   try {
     await fn();
   } catch (e) {
-    vscode.window.showErrorMessage(`Change Tour: ${(e as Error).message}`);
+    vscode.window.showErrorMessage(`Task Tour: ${(e as Error).message}`);
   }
 }
 
 function toursDirSetting(): string {
-  return vscode.workspace.getConfiguration("changeTour").get<string>("toursDir", ".specs/tours");
+  return vscode.workspace.getConfiguration("taskTour").get<string>("toursDir", ".specs/tours");
 }
 
 function allTours(): { root: string; toursDir: string; entry: TourEntry }[] {
@@ -391,7 +391,7 @@ class ToursTree implements vscode.TreeDataProvider<TourEntry> {
     item.tooltip = e.error ?? e.title;
     item.iconPath = new vscode.ThemeIcon(e.error ? "warning" : e.lastScore ? "pass" : "map");
     item.contextValue = e.error ? "broken" : "tour";
-    if (!e.error) item.command = { command: "changeTour.start", title: "Start Tour", arguments: [e.slug] };
+    if (!e.error) item.command = { command: "taskTour.start", title: "Start Tour", arguments: [e.slug] };
     return item;
   }
 }

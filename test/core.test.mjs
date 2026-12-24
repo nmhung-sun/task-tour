@@ -250,8 +250,8 @@ test("renderer: score view", () => {
   assert.ok(html.includes('data-cmd="retake"') && html.includes('data-cmd="end"'));
 });
 
-const real = process.env.CHANGE_TOUR_SAMPLE;
-test("real tour loads and every anchor resolves", { skip: !real && "set CHANGE_TOUR_SAMPLE=<root>:<slug>" }, () => {
+const real = process.env.TASK_TOUR_SAMPLE;
+test("real tour loads and every anchor resolves", { skip: !real && "set TASK_TOUR_SAMPLE=<root>:<slug>" }, () => {
   const [root, slug] = real.split(":");
   const t = model.loadTour(model.tourPath(path.join(root, ".specs/tours"), slug));
   for (const s of t.stops) {

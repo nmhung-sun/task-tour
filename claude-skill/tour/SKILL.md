@@ -3,26 +3,26 @@ name: tour
 description: Interactive walkthrough of the code changes of a task, followed by a multiple-choice quiz that checks the dev understood them, with the score logged. Use when the user types /tour, asks to be walked through / quizzed on / explained the changes of a branch, PR or ticket, and at the end of every code task in snake-escape-unity (generate the tour, then offer it).
 ---
 
-# Change Tour
+# Task Tour
 
 The dev who ran Claude will not read a long summary. This skill replaces it with one short guided
 walk through the change, then 4–6 questions that prove they understood it. The tour is data
 (`tour.json`), generated once and replayable in any session.
 
 **The walkthrough and quiz run in the editor, not in chat.** The private VS Code extension
-`nmhung.change-tour` (source `~/dev/change-tour/`) reads `tour.json`, opens each anchor in the real
+`nmhung.task-tour` (source `~/dev/task-tour/`) reads `tour.json`, opens each anchor in the real
 file, highlights it and shows an explanation bubble with Back / Next / Why-not / Quiz links. The
 quiz is answered in bubbles too, and it logs the score itself. This skill's job is to **generate**
 the tour and **open** it:
 
 ```bash
-open "vscode://nmhung.change-tour/start?slug=<slug>"            # full tour
-open "vscode://nmhung.change-tour/start?slug=<slug>&mode=quiz"  # quiz only
+open "vscode://nmhung.task-tour/start?slug=<slug>"            # full tour
+open "vscode://nmhung.task-tour/start?slug=<slug>&mode=quiz"  # quiz only
 ```
 
 The user rejected the chat-dialog walkthrough (2026-12-23). Use §2/§3 below only if the extension is
-missing (`code --list-extensions | grep nmhung.change-tour` is empty) and the user agrees.
-To rebuild or reinstall the extension, run `npm run install-ext` in `~/dev/change-tour`.
+missing (`code --list-extensions | grep nmhung.task-tour` is empty) and the user agrees.
+To rebuild or reinstall the extension, run `npm run install-ext` in `~/dev/task-tour`.
 
 Storage (local only; `.specs/` is gitignored in this checkout):
 
@@ -42,7 +42,7 @@ Storage (local only; `.specs/` is gitignored in this checkout):
 | `/tour <x> --quiz` | Open quiz-only mode. |
 | `/tour <x> --regen` | Force regeneration. |
 | `/tour list` | Table of tours in `.specs/tours/` with last score from `scores.md`. |
-| `/tour <x> --codetour` | Also export `.tours/<slug>.tour` for CodeTour: `node ~/dev/change-tour/scripts/to-codetour.mjs <repoRoot> <slug>`. |
+| `/tour <x> --codetour` | Also export `.tours/<slug>.tour` for CodeTour: `node ~/dev/task-tour/scripts/to-codetour.mjs <repoRoot> <slug>`. |
 | end of a code task (no invocation) | Generate the tour while the session's reasoning is still available, then open it with the URL above. Final chat report: 2–3 lines plus "tour opened in your editor". |
 
 **Questions from the bubbles.** Replies typed into a bubble are saved to `tour.json.asked`
@@ -98,9 +98,9 @@ the code, then write the answer back as `answer` on that entry.
    `jq -e '(.stops|length) as $s | $s>=3 and $s<=8 and (.questions|length)>=4 and all(.questions[]; (.options|length)==4)' tour.json`,
    and check every `source` path exists. Then run the extension's own check, which loads the tour
    with its parser and confirms every anchor's `text` is found:
-   `cd ~/dev/change-tour && CHANGE_TOUR_SAMPLE=<repoRoot>:<slug> node --test test/core.test.mjs`
+   `cd ~/dev/task-tour && TASK_TOUR_SAMPLE=<repoRoot>:<slug> node --test test/core.test.mjs`
    (all tests must pass, none skipped).
-7. **Open** it: `open "vscode://nmhung.change-tour/start?slug=<slug>"`.
+7. **Open** it: `open "vscode://nmhung.task-tour/start?slug=<slug>"`.
 
 ## 2. Walk through (chat fallback only)
 
